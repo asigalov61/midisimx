@@ -704,6 +704,7 @@ def midi_to_tokens(midi_file_path: str,
                    clean_midi: bool = True,
                    bar_time_ms: int = 4096,
                    chunk_by_bars: bool = False,
+                   chord_tok_first: bool = False,
                    emit_bar_token: bool = False,
                    emit_vels_tokens: bool = False,
                    emit_inst_tokens: bool = False,
@@ -818,6 +819,8 @@ def midi_to_tokens(midi_file_path: str,
         bar boundaries (each chunk starts with the chord token that enters
         a new bar) and ``max_seq_len`` is ignored. If False, each variant
         yields a single sequence truncated to ``max_seq_len``.
+    chord_tok_first : bool, default=False
+        If True, chord token will be emmited before all other tokens
     emit_bar_token : bool, default=False
         If True, emit the bar token (717) at every bar start.
         WARNING: not compatible with the provided midisimx models and
@@ -1031,10 +1034,14 @@ def midi_to_tokens(midi_file_path: str,
 
                 else:
                     chord_tok = tones_chord[0]
-
-                score.append(chord_tok+384)
                 
-                score.append(dtime)
+                if chord_tok_first:
+                    score.append(chord_tok+384)
+                    score.append(dtime)
+                    
+                else:
+                    score.append(dtime)
+                    score.append(chord_tok+384)
 
                 for e in c:
                     if emit_inst_tokens:
