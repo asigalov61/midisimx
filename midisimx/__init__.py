@@ -16,6 +16,8 @@ from .ldmb import save_ldmb, load_ldmb, open_ldmb, merge_ldmb
 
 from .pca_reduce import pca_reduce_embeddings
 
+from .pca_quantizer import PCAQuantizer
+
 from .crossmodal_mapper import CrossModalMapper
 
 from .streaming_memory import MemoryAggregator, LearnedSetCompressor
